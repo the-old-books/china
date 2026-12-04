@@ -1,5 +1,4 @@
-% Match pub/covers/simple: colors, Computer Modern cover type, and vertical
-% positions. This file is shared by the standalone front and print wrap.
+% Shared cover for the reading PDF and print wrap.
 \definecolor{CoverBackground}{cmyk}{0.22,0.10,0.00,0.88}
 \definecolor{CoverForeground}{cmyk}{0.00,0.03,0.09,0.09}
 \newcommand{\LogosCoverFace}{\fontfamily{lmr}\selectfont}
@@ -7,16 +6,15 @@
 \newcommand{\LogosFrontAt}[4]{%
   % #1 = southwest anchor; #2 = panel width; #3 = trim height; #4 = baseline
   \begin{scope}[shift={(#1)}]
-    \pgfmathsetlengthmacro{\CoverBrandWidth}{0.88*#2*1in}
-    \pgfmathsetlengthmacro{\CoverTitleWidth}{0.84*#2*1in}
-    \node[CoverForeground,align=center,inner sep=0pt] at (0.5*#2,#4+0.72*#3)
-      {\LogosCoverFace\adjustbox{max width=\CoverBrandWidth}{%
-        \fontsize{88}{100}\selectfont\shortstack{\textsc{Logos}\\[0.18em]\textsc{Demos}}}};
-    \node[CoverForeground,inner sep=0pt] at (0.5*#2,#4+0.46*#3)
-      {\LD[1.5in][1.171875in]};% Preserve the spine's 50:64 ratio.
-    \node[CoverForeground,align=center,text width=\CoverTitleWidth] at (0.5*#2,#4+0.13*#3)
-      {\LogosCoverFace\fontsize{29}{34}\selectfont\BookTitle\par
-       \vspace{0.4em}{\fontsize{12}{16}\selectfont\VolumeTitle}};
+    \pgfmathsetlengthmacro{\CoverTitleWidth}{0.78*#2*1in}
+    \draw[CoverForeground,line width=0.45pt]
+      (0.42*#2,#4+0.67*#3) -- (0.58*#2,#4+0.67*#3);
+    \node[CoverForeground,align=center,text width=\CoverTitleWidth,inner sep=0pt]
+      at (0.5*#2,#4+0.52*#3)
+      {\LogosCoverFace\fontsize{36}{44}\selectfont\BookTitle\par
+       \ifx\VolumeTitle\empty\else
+         \vspace{1.15em}{\fontsize{13}{17}\selectfont\VolumeTitle\par}%
+       \fi};
   \end{scope}}
 \newcommand{\LogosFrontCover}{%
   \begin{tikzpicture}[remember picture,overlay,x=1in,y=1in]

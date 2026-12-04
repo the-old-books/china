@@ -285,7 +285,7 @@ def pdf(book, allow_partial=False, monochrome=False):
     writer.append(str(front),outline_item='Cover')
     for volume,path in zip(volumes,interiors):
         writer.append(str(path),outline_item=volume['title'] or book['title'],import_outline=True)
-    writer.add_metadata({'/Title':book['title'],'/Author':'Logos Demos'})
+    writer.add_metadata({'/Title':book['title']})
     with output.open('wb') as stream:
         writer.write(stream)
     run(['qpdf','--check',output],ROOT)
@@ -622,7 +622,7 @@ p{orphans:2;widows:2;}img{max-width:100%;max-height:95vh;}nav ol{list-style:none
         links.append(f'<li><a href="{name}">{html.escape(heading)}</a></li>')
     files['EPUB/nav.xhtml'] = xhtml(title, '<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>' + ''.join(links) + '</ol></nav>')
     files['EPUB/package.opf'] = ('<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="pub-id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
-        f'<dc:identifier id="pub-id">{identifier}</dc:identifier><dc:title>{html.escape(title)}</dc:title><dc:language>en</dc:language><dc:language>{book["language"]}</dc:language><dc:publisher>Logos Demos</dc:publisher>'
+        f'<dc:identifier id="pub-id">{identifier}</dc:identifier><dc:title>{html.escape(title)}</dc:title><dc:language>en</dc:language><dc:language>{book["language"]}</dc:language>'
         '<meta property="dcterms:modified">2000-01-01T00:00:00Z</meta></metadata><manifest>' + ''.join(manifest) + '</manifest><spine>' + ''.join(spine) + '</spine></package>')
     return files
 
@@ -714,8 +714,7 @@ def ebook(book, release=False, allow_partial=False, monochrome=False):
     work = directory / 'build/ebook'
     work.mkdir(parents=True, exist_ok=True)
     run(['pdftocairo', '-jpeg', '-singlefile', '-scale-to', '2560', cover_pdf, work / 'cover'], ROOT)
-    from verses import comments
-    files = epub_files(book, corpus, read_bytes(work / 'cover.jpg'), monochrome, comments(directory))
+    files = epub_files(book, corpus, read_bytes(work / 'cover.jpg'), monochrome)
     from fontTools.ttLib import TTFont
     def cmap(spec):
         if spec.get('font_path'):

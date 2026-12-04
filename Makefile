@@ -9,11 +9,11 @@ PDFS := $(BOOKS:%=build/%.pdf)
 REBUILDS := $(BOOKS:%=rebuild-%)
 DEST := $(DESTDIR)$(PREFIX)/share/doc/old-books/china
 
-.PHONY: help open build rebuild install develop uninstall clean $(BOOKS) $(REBUILDS)
+.PHONY: help open build rebuild install develop uninstall clean check $(BOOKS) $(REBUILDS)
 help:
 	@printf '%s\n' 'Books: $(BOOKS)' \
 	    'make BOOK opens its PDF; make rebuild-BOOK typesets the editable sources.' \
-	    'make build | install | develop | uninstall | clean'
+	    'make build | check | install | develop | uninstall | clean'
 
 open: analects
 build: $(PDFS)
@@ -29,6 +29,9 @@ $(REBUILDS): rebuild-%:
 	@$(PYTHON) -c 'import pypdf' || { printf '%s\n' 'Install pypdf for source rebuilds (see bin/requirements.txt).' >&2; exit 1; }
 	$(PYTHON) -B bin/logos.py pdf "$*"
 	@install -D -m 644 -- "china-$*/master.pdf" "build/$*.pdf"
+
+check:
+	$(PYTHON) -B bin/logos.py validate all
 
 install: build
 	@install -d -- "$(DEST)"

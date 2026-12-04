@@ -3,8 +3,12 @@
 /.logos-cache.lock
 __pycache__/
 /china-*/build/
-/china-*/master.pdf
+/china-*/master*.pdf
 /china-*/.logos.lock
 /china-*/build-report.json.gz
-/china-*/cover.pdf
+/china-*/cover*.pdf
 /china-*/pdf/*-volume-*.pdf
+/china-*/ebook/*.epub
+/china-*/pub/**/*.pdf
+/china-*/pub/**/*-report.json*
+/china-*/pub/**/*-manifest.json*
