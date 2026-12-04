@@ -1,0 +1,10 @@
+/build/
+/.cache/
+/.logos-cache.lock
+__pycache__/
+/china-*/build/
+/china-*/master.pdf
+/china-*/.logos.lock
+/china-*/build-report.json.gz
+/china-*/cover.pdf
+/china-*/pdf/*-volume-*.pdf

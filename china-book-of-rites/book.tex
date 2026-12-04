@@ -1,0 +1,20 @@
+% Book-specific semantic settings.
+\def\BookTitle{Book of Rites}
+\def\OriginalFontName{Logos Rites Serif}
+\def\OriginalLanguage{zh-Hant}
+\def\ChapterLabel{Chapter}
+\def\OriginalCJK{1}
+\def\OriginalDevanagari{0}
+\def\OriginalBrahmi{0}
+\ifdefined\CoverTrimWidth\else\def\CoverTrimWidth{7}\fi
+\ifdefined\CoverTrimHeight\else\def\CoverTrimHeight{10}\fi
+\def\OriginalFontDirectory{../bin/fonts/}
+\def\OriginalFontFile{LogosRitesSerif-Regular.ttf}
+\def\OriginalTextSize{16.5pt}
+\def\OriginalLineHeight{22.5pt}
+% Tou Hu's drum notation uses geometric signs rather than Han characters.
+% Offer breaks between signs without adding characters to the source text.
+\catcode`○=\active
+\protected\def○{\char"25CB\allowbreak{}}
+\catcode`□=\active
+\protected\def□{\char"25A1\allowbreak{}}
