@@ -15,8 +15,7 @@ help:
 	    'make BOOK opens its PDF; make rebuild-BOOK typesets the editable sources.' \
 	    'make build | check | install | develop | uninstall | clean'
 
-open open-pdf: analects
-pdf: build/analects.pdf
+pdf open open-pdf: analects
 build: $(PDFS)
 rebuild: $(REBUILDS)
 
